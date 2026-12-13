@@ -27,6 +27,10 @@ Next.js 15 (App Router) com TypeScript e PostgreSQL 15 ou superior. A interface 
 
 Não precisa instalar banco de dados, só o **Node.js** (versão 20 ou mais nova, em https://nodejs.org).
 
+**No Windows:** dê dois cliques em `INICIAR-DEMO.bat`. Ele instala o que falta na primeira vez e abre o navegador. Para parar, feche a janela preta.
+
+**Pelo terminal (qualquer sistema):**
+
 ```bash
 npm install
 npm run demo
