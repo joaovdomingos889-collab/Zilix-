@@ -4,7 +4,7 @@ const globalForPool = globalThis as unknown as { __certPool?: Pool };
 
 export const pool =
   globalForPool.__certPool ??
-  new Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
+  new Pool({ connectionString: process.env.DATABASE_URL, max: Number(process.env.PG_POOL_MAX || 10) });
 if (process.env.NODE_ENV !== 'production') globalForPool.__certPool = pool;
 
 // Datas vêm como texto 'YYYY-MM-DD' (sem conversão de fuso).

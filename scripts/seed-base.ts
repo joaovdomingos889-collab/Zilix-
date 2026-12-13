@@ -31,10 +31,14 @@ export async function seedBase(c: Client) {
 }
 
 export async function resetBanco(url: string) {
-  const { execSync } = await import('node:child_process');
+  const { spawn } = await import('node:child_process');
   const c = new Client({ connectionString: url });
   await c.connect();
   await c.query('drop schema public cascade; create schema public;');
   await c.end();
-  execSync('npx tsx scripts/migrate.ts', { env: { ...process.env, DATABASE_URL: url }, stdio: 'pipe' });
+  await new Promise<void>((ok, falha) => {
+    const p = spawn('npx', ['tsx', 'scripts/migrate.ts'], { env: { ...process.env, DATABASE_URL: url }, stdio: 'pipe', shell: process.platform === 'win32' });
+    let err = ''; p.stderr?.on('data', (d) => (err += d));
+    p.on('exit', (c) => (c === 0 ? ok() : falha(new Error(err || 'falha na migração'))));
+  });
 }

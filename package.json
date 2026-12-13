@@ -10,7 +10,8 @@
     "db:seed": "tsx scripts/seed-dev.ts",
     "rotina:diaria": "tsx scripts/rotina-diaria.ts",
     "test": "vitest run",
-    "import:empresas": "tsx scripts/importar-empresas.ts"
+    "import:empresas": "tsx scripts/importar-empresas.ts",
+    "demo": "tsx scripts/demo.ts"
   },
   "keywords": [],
   "author": "",
@@ -27,6 +28,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3",
     "@types/node": "^26.6.12",
     "@types/node-forge": "^1.3.14",
     "@types/nodemailer": "^8.0.2",

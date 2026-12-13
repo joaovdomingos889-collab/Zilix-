@@ -4,7 +4,6 @@
 -- Referências (RF/RN/RNF) apontam para a Especificação Funcional v1.1.
 -- =====================================================================
 
-create extension if not exists pgcrypto;
 
 -- Contexto da requisição: a aplicação faz set_config('app.usuario_id'),
 -- set_config('app.ip') e set_config('app.finalidade') no início de cada transação.

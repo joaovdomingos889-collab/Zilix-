@@ -7,3 +7,4 @@ storage/
 *.p12
 next-env.d.ts
 *.tsbuildinfo
+.demo/

@@ -23,6 +23,19 @@ O que fica fora do escopo, como manda a especificação: guardar o .pfx ou a sen
 
 Next.js 15 (App Router) com TypeScript e PostgreSQL 15 ou superior. A interface é só HTML renderizado no servidor e funciona no celular. Sem ORM: o esquema está em SQL puro, para que as regras críticas fiquem no banco.
 
+## Ver funcionando (demonstração)
+
+Não precisa instalar banco de dados, só o **Node.js** (versão 20 ou mais nova, em https://nodejs.org).
+
+```bash
+npm install
+npm run demo
+```
+
+Depois abra **http://localhost:3000**. Escolha um usuário de teste na tela de login. Para experimentar o upload, use os certificados **falsos** gerados em `.demo/certificados-de-teste/` (senha `1234`). Os dados ficam na pasta `.demo/`; apague essa pasta para começar do zero. Para parar, aperte **Ctrl+C**.
+
+Sugestão de roteiro: entre como **Gustavo** (Gestor), cadastre um certificado e registre a entrega para a Maria, aprovando a 1ª alçada. Saia, entre como **Diana** (Diretoria) e aprove a 2ª. Saia, entre como **Maria**, abra **Minhas custódias** e assine o termo. Volte como Gustavo e veja o **Painel**.
+
 ## Rodar localmente
 
 ```bash
